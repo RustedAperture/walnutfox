@@ -387,9 +387,16 @@ h1 {
     }
 }
 
-/* ten rows sit beside art as short as 329px here: at the default line heights the
-   strip would grow taller than the art and leave a gap under it */
 @media (min-width: 700px) and (max-width: 999px) {
+    /* narrow the page on short screens so the art and colours fit without scrolling: 146px
+       is everything above and below the art, 168px the colour column plus the card's
+       padding. Under 640px the header no longer fits on one row */
+    .wrap {
+        max-width: max(640px, (100dvh - 146px) * 1.5 + 168px);
+    }
+
+    /* ten rows sit beside art as short as 315px here: at the default line heights the
+       strip would grow taller than the art and leave a gap under it */
     .swatch,
     .swatch code {
         line-height: 1.2;
