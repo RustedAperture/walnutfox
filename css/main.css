@@ -1,17 +1,424 @@
-@media (min-width: 768px) {
-    .md\:yuzu-fur-row {
-        background: rgb(242,209,107) !important;
-        background: -moz-linear-gradient(90deg, rgba(242,209,107,1) 15%, rgba(234,159,81,1) 50%, rgba(215,124,66,1) 85%) !important;
-        background: -webkit-linear-gradient(90deg, rgba(242,209,107,1) 15%, rgba(234,159,81,1) 50%, rgba(215,124,66,1) 85%) !important;
-        background: linear-gradient(90deg, rgba(242,209,107,1) 15%, rgba(234,159,81,1) 50%, rgba(215,124,66,1) 85%) !important;
-        filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#f2d16b",endColorstr="#d77c42",GradientType=1) !important;  
+:root {
+    --ice: #cfe3e2;
+    --card: rgb(18 32 43 / 0.52);
+    --ink-2: rgb(232 242 241 / 0.8);
+    --display: "Fredoka", "DM Sans", system-ui, sans-serif;
+    --text: "DM Sans", system-ui, sans-serif;
+    --mono: "DM Mono", ui-monospace, monospace;
+    --focus: 3px solid #fff;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 12px;
+    font: 400 16px/1.45 var(--text);
+    color: #fff;
+    /* no-repeat plus a solid base: the canvas can be taller than the gradient on overscroll */
+    background: #da7f26
+        linear-gradient(180deg, #2b556d 0%, #3d677f 20%, #6b7f4c 60%, #da7f26 100%) no-repeat;
+}
+
+h1,
+p,
+ul {
+    margin: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+.wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* ---------- top bar ---------- */
+
+.top {
+    display: grid;
+    grid-template-areas: "id links" "switch switch";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.id {
+    grid-area: id;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.avatar {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgb(12 24 33 / 0.35);
+}
+
+h1 {
+    font: 600 22px/1.1 var(--display);
+}
+
+.tagline {
+    color: var(--ink-2);
+    font-weight: 500;
+}
+
+.links {
+    grid-area: links;
+    display: flex;
+    gap: 6px;
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgb(12 24 33 / 0.28);
+}
+
+.link span {
+    display: none;
+}
+
+.x,
+.furaff {
+    background: #12171b;
+}
+
+.bsky {
+    background: #1185fe;
+}
+
+.switch {
+    grid-area: switch;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--card);
+    box-shadow: 0 8px 18px rgb(12 24 33 / 0.25);
+}
+
+.switch button {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--ink-2);
+    font: 600 16px/1.2 var(--display);
+    cursor: pointer;
+}
+
+.switch [aria-selected="true"] {
+    background: var(--ice);
+    color: #17303e;
+}
+
+/* ---------- sheet card ---------- */
+
+.stages {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+.stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid rgb(255 255 255 / 0.07);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 12px 28px rgb(12 24 33 / 0.28);
+}
+
+/* display:grid above would otherwise beat the hidden attribute */
+.switch[hidden],
+.stage[hidden] {
+    display: none;
+}
+
+.art {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.zoom {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgb(18 32 43 / 0.82);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.strip {
+    display: grid;
+    grid-template-columns: repeat(var(--pcols), minmax(0, 1fr));
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.strip li {
+    display: grid;
+}
+
+.strip.yz li:last-child {
+    grid-column: span 2;
+}
+
+.swatch {
+    display: grid;
+    align-content: center;
+    gap: 1px;
+    padding: 9px 2px;
+    border: 0;
+    background: var(--c);
+    color: var(--on, #fff);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+}
+
+.swatch b {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.swatch code {
+    font: 500 clamp(9px, 2.9vw, 10.5px) var(--mono);
+}
+
+/* ---------- tags ---------- */
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgb(18 32 43 / 0.5);
+    font-size: 14.5px;
+    font-weight: 500;
+}
+
+.chip i {
+    color: var(--ice);
+    font-size: 13px;
+}
+
+/* ---------- focus ---------- */
+
+.link:focus-visible,
+.art:focus-visible,
+.switch button:focus-visible {
+    outline: var(--focus);
+    outline-offset: 2px;
+}
+
+/* inset, in the block's own text colour, so it shows on light and dark blocks alike */
+.swatch:focus-visible {
+    outline: 3px solid var(--on, #fff);
+    outline-offset: -3px;
+}
+
+/* ---------- small phones ---------- */
+
+@media (max-width: 359px) {
+    .top,
+    .id {
+        gap: 8px;
+    }
+
+    .avatar {
+        width: 44px;
+        height: 44px;
+    }
+
+    h1 {
+        font-size: 19px;
+    }
+
+    .tagline {
+        font-size: 14px;
+    }
+
+    .links {
+        gap: 4px;
+    }
+
+    .link {
+        width: 40px;
+        min-height: 40px;
     }
 }
 
-.yuzu-fur-col {
-    background: rgb(242,209,107);
-    background: -moz-linear-gradient(180deg, rgba(242,209,107,1) 0%, rgba(234,159,81,1) 50%, rgba(215,124,66,1) 100%);
-    background: -webkit-linear-gradient(180deg, rgba(242,209,107,1) 0%, rgba(234,159,81,1) 50%, rgba(215,124,66,1) 100%);
-    background: linear-gradient(180deg, rgba(242,209,107,1) 0%, rgba(234,159,81,1) 50%, rgba(215,124,66,1) 100%);
-    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#f2d16b",endColorstr="#d77c42",GradientType=1); 
+/* ---------- tablet ---------- */
+
+@media (min-width: 700px) {
+    body {
+        padding: 20px;
+    }
+
+    .top {
+        grid-template-areas: "id switch links";
+        grid-template-columns: 1fr minmax(200px, 320px) 1fr;
+    }
+
+    .avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .links {
+        justify-self: end;
+        gap: 8px;
+    }
+
+    .link {
+        width: 48px;
+        min-height: 48px;
+        font-size: 18px;
+    }
+
+    .stage {
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .strip {
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    }
+
+    .strip.yz li:last-child {
+        grid-column: auto;
+    }
+
+    .swatch {
+        padding: 12px 4px;
+    }
+
+    .swatch b {
+        font-size: 11px;
+    }
+
+    .swatch code {
+        font-size: 12.5px;
+    }
+}
+
+/* ---------- desktop ---------- */
+
+@media (min-width: 1000px) {
+    .stage {
+        grid-template-columns: minmax(0, 1fr) 250px;
+    }
+
+    .strip {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 1fr;
+    }
+
+    .strip.yz li:last-child {
+        grid-column: span 2;
+    }
+
+    .swatch {
+        padding: 4px;
+    }
+
+    .swatch code {
+        font-size: 15px;
+    }
+}
+
+/* hover:hover keeps a tapped link from sticking open on touch screens */
+@media (hover: hover) and (min-width: 1000px) {
+    .link {
+        gap: 0;
+        width: auto;
+        min-width: 48px;
+        padding: 0 15px;
+        transition: gap 0.2s ease;
+    }
+
+    .link span {
+        display: inline-block;
+        max-width: 0;
+        overflow: hidden;
+        font-size: 15px;
+        white-space: nowrap;
+        opacity: 0;
+        transition:
+            max-width 0.25s ease,
+            opacity 0.2s ease;
+    }
+
+    .link:hover,
+    .link:focus-visible {
+        gap: 8px;
+    }
+
+    .link:hover span,
+    .link:focus-visible span {
+        max-width: 110px;
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .link,
+    .link span {
+        transition: none;
+    }
 }
