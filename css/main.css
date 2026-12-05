@@ -430,6 +430,9 @@ h1 {
 
     .link span {
         display: inline;
+        /* the span is a flex item, so it stays block-level and the hover rule's
+           max-width: 0 would still squeeze it shut on desktops */
+        max-width: none;
         font-size: 15px;
         opacity: 1;
     }
