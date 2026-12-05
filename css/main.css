@@ -42,8 +42,8 @@ ul {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     max-width: 1280px;
-    /* widen on tall screens until the page just fills the height: 210px is everything
-       above and below the art, and 1.8 converts the art's height into page width */
+    /* widen on tall screens until the page just fills the height: 210px is the ~193px
+       above and below the art plus a margin, and 1.8 converts art height into page width */
     max-width: clamp(1280px, (100dvh - 210px) * 1.8 + 44px, 2200px);
     margin: 0 auto;
 }
@@ -430,7 +430,6 @@ h1 {
 
     .link span {
         display: inline;
-        max-width: none;
         font-size: 15px;
         opacity: 1;
     }
