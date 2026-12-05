@@ -338,12 +338,14 @@ h1 {
     }
 
     .stage {
+        grid-template-columns: minmax(0, 1fr) 124px;
         gap: 14px;
         padding: 14px;
     }
 
     .strip {
-        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        grid-template-columns: 1fr;
+        grid-auto-rows: 1fr;
     }
 
     .strip.yz li:last-child {
@@ -351,7 +353,7 @@ h1 {
     }
 
     .swatch {
-        padding: 12px 4px;
+        padding: 0 4px;
     }
 
     .swatch b {
@@ -370,7 +372,6 @@ h1 {
 
     .strip {
         grid-template-columns: 1fr 1fr;
-        grid-auto-rows: 1fr;
     }
 
     .strip.yz li:last-child {
@@ -383,6 +384,15 @@ h1 {
 
     .swatch code {
         font-size: 15px;
+    }
+}
+
+/* ten rows sit beside art as short as 329px here: at the default line heights the
+   strip would grow taller than the art and leave a gap under it */
+@media (min-width: 700px) and (max-width: 999px) {
+    .swatch,
+    .swatch code {
+        line-height: 1.2;
     }
 }
 
