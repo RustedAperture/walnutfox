@@ -23,14 +23,16 @@
     switcher.hidden = false;
     showCharacter("walnut");
 
-    const latestTaps = new WeakMap();
-    const resetTimers = new WeakMap();
-
     for (const swatch of document.querySelectorAll(".swatch")) {
+        const hex = swatch.dataset.hex;
+        const label = swatch.querySelector("code");
+        const announcement = `Copied ${hex}`;
+        let tapCount = 0;
+        let lastConfirmedTap = 0;
+        let resetTimer;
+
         swatch.addEventListener("click", async () => {
-            const hex = swatch.dataset.hex;
-            const tap = Symbol();
-            latestTaps.set(swatch, tap);
+            const tap = ++tapCount;
             try {
                 await navigator.clipboard.writeText(hex);
             } catch {
@@ -38,21 +40,21 @@
                 return;
             }
             // A slow earlier write must not bring "Copied" back after a later tap already cleared it.
-            if (latestTaps.get(swatch) !== tap) {
+            if (tap < lastConfirmedTap) {
                 return;
             }
-            const label = swatch.querySelector("code");
+            lastConfirmedTap = tap;
             label.textContent = "Copied";
-            status.textContent = `Copied ${hex}`;
-            clearTimeout(resetTimers.get(swatch));
-            resetTimers.set(
-                swatch,
-                setTimeout(() => {
-                    label.textContent = hex;
-                    // Emptied so copying the same colour again is announced again.
+            status.textContent = announcement;
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+                label.textContent = hex;
+                // Emptied so the same colour is announced again next time, but only while the
+                // message is still ours: another colour copied since must keep its announcement.
+                if (status.textContent === announcement) {
                     status.textContent = "";
-                }, COPIED_MS),
-            );
+                }
+            }, COPIED_MS);
         });
     }
 })();

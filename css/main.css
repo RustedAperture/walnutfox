@@ -42,6 +42,9 @@ ul {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     max-width: 1280px;
+    /* widen on tall screens until the page just fills the height: 210px is everything
+       above and below the art, and 1.8 converts the art's height into page width */
+    max-width: clamp(1280px, (100dvh - 210px) * 1.8 + 44px, 2200px);
     margin: 0 auto;
 }
 
@@ -362,7 +365,7 @@ h1 {
 
 @media (min-width: 1000px) {
     .stage {
-        grid-template-columns: minmax(0, 1fr) 250px;
+        grid-template-columns: minmax(0, 5fr) minmax(250px, 1fr);
     }
 
     .strip {
@@ -413,6 +416,22 @@ h1 {
     .link:hover span,
     .link:focus-visible span {
         max-width: 110px;
+        opacity: 1;
+    }
+}
+
+/* above 1280px there is room to spare, so the names show without hovering */
+@media (min-width: 1281px) {
+    .link {
+        gap: 8px;
+        width: auto;
+        padding: 0 16px;
+    }
+
+    .link span {
+        display: inline;
+        max-width: none;
+        font-size: 15px;
         opacity: 1;
     }
 }
