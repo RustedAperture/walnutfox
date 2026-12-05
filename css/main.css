@@ -21,8 +21,9 @@ body {
     padding: 12px;
     font: 400 16px/1.45 var(--text);
     color: #fff;
-    /* no-repeat plus a solid base: the canvas can be taller than the gradient on overscroll */
-    background: #da7f26
+    /* no-repeat plus a solid base: the canvas can be taller than the gradient on overscroll.
+       The base is the gradient's top colour because Safari tints its toolbar with it */
+    background: #2b556d
         linear-gradient(180deg, #2b556d 0%, #3d677f 20%, #6b7f4c 60%, #da7f26 100%) no-repeat;
 }
 
