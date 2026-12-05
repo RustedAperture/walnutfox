@@ -45,8 +45,6 @@ ul {
     margin: 0 auto;
 }
 
-/* ---------- top bar ---------- */
-
 .top {
     display: grid;
     grid-template-areas: "id links" "switch switch";
@@ -133,12 +131,10 @@ h1 {
     cursor: pointer;
 }
 
-.switch [aria-selected="true"] {
+.switch [aria-pressed="true"] {
     background: var(--ice);
     color: #17303e;
 }
-
-/* ---------- sheet card ---------- */
 
 .stages {
     display: grid;
@@ -227,8 +223,6 @@ h1 {
     font: 500 clamp(9px, 2.9vw, 10.5px) var(--mono);
 }
 
-/* ---------- tags ---------- */
-
 .chips {
     display: flex;
     flex-wrap: wrap;
@@ -252,8 +246,6 @@ h1 {
     font-size: 13px;
 }
 
-/* ---------- focus ---------- */
-
 .link:focus-visible,
 .art:focus-visible,
 .switch button:focus-visible {
@@ -261,13 +253,21 @@ h1 {
     outline-offset: 2px;
 }
 
+/* read by screen readers only: announces a copied colour */
+.status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 /* inset, in the block's own text colour, so it shows on light and dark blocks alike */
 .swatch:focus-visible {
     outline: 3px solid var(--on, #fff);
     outline-offset: -3px;
 }
-
-/* ---------- small phones ---------- */
 
 @media (max-width: 359px) {
     .top,
@@ -298,8 +298,6 @@ h1 {
     }
 }
 
-/* ---------- tablet ---------- */
-
 @media (min-width: 700px) {
     body {
         padding: 20px;
@@ -318,6 +316,11 @@ h1 {
 
     h1 {
         font-size: 24px;
+    }
+
+    /* without this the switch takes its full 320px first and the name wraps on portrait tablets */
+    .id {
+        min-width: max-content;
     }
 
     .links {
@@ -356,8 +359,6 @@ h1 {
         font-size: 12.5px;
     }
 }
-
-/* ---------- desktop ---------- */
 
 @media (min-width: 1000px) {
     .stage {

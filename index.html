@@ -39,13 +39,9 @@
                     </div>
                 </div>
 
-                <div class="switch" role="tablist" aria-label="Character" hidden>
-                    <button type="button" role="tab" data-char="walnut" aria-selected="true">
-                        Walnut
-                    </button>
-                    <button type="button" role="tab" data-char="yuzu" aria-selected="false">
-                        Yuzu
-                    </button>
+                <div class="switch" role="group" aria-label="Character" hidden>
+                    <button type="button" data-char="walnut" aria-pressed="true">Walnut</button>
+                    <button type="button" data-char="yuzu" aria-pressed="false">Yuzu</button>
                 </div>
 
                 <nav class="links" aria-label="Social links">
@@ -134,6 +130,8 @@
                 <li class="chip"><i class="fa-solid fa-tv" aria-hidden="true"></i>Anime Enjoyer</li>
                 <li class="chip"><i class="fa-solid fa-code" aria-hidden="true"></i>Software Engineer</li>
             </ul>
+
+            <p class="status" role="status"></p>
         </div>
     </body>
 </html>
